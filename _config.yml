@@ -10,3 +10,8 @@ highlighter: rouge
 
 minima:
   skin: auto
+
+collections:
+  translations:
+    output: true
+    permalink: /:path/

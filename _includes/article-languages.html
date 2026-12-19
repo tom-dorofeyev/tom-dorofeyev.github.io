@@ -1,0 +1,32 @@
+{%- assign article_slug = page.post_slug | default: page.slug -%}
+{%- assign translations = site.translations | where: 'post_slug', article_slug -%}
+{%- if translations.size > 0 -%}
+  {%- assign original = site.posts | where: 'slug', article_slug | first -%}
+  {%- assign current_language = page.lang | default: 'en' -%}
+  {%- assign labels = site.data.article_languages[current_language] -%}
+  {%- unless include.metadata -%}
+  <nav class="language-switcher" aria-label="{{ labels.chooser }}">
+  {%- endunless -%}
+  {%- for entry in site.data.article_languages -%}
+    {%- assign code = entry[0] -%}
+    {%- assign language = entry[1] -%}
+    {%- if code == 'en' -%}
+      {%- assign edition = original -%}
+    {%- else -%}
+      {%- assign edition = translations | where: 'lang', code | first -%}
+    {%- endif -%}
+    {%- if edition -%}
+      {%- if include.metadata -%}
+        <link rel="alternate" hreflang="{{ code }}" href="{{ edition.url | absolute_url }}">
+        {%- if code == 'en' -%}
+        <link rel="alternate" hreflang="x-default" href="{{ edition.url | absolute_url }}">
+        {%- endif -%}
+      {%- else -%}
+        <a href="{{ edition.url | relative_url }}" lang="{{ code }}" hreflang="{{ code }}" dir="{{ language.direction }}"{% if code == current_language %} aria-current="page"{% endif %}>{{ language.name }}</a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless include.metadata -%}
+  </nav>
+  {%- endunless -%}
+{%- endif -%}

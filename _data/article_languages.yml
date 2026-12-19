@@ -1,0 +1,35 @@
+en:
+  name: English
+  direction: ltr
+  chooser: Article language
+  back: All writing
+  navigation: Article navigation
+  previous: Previous article
+  next: Next article
+  series: Field notes
+  author: By Tom Dorofeyev
+  skip: Skip to content
+he:
+  name: עברית
+  direction: rtl
+  chooser: שפת המאמר
+  back: לכל המאמרים
+  navigation: ניווט בין מאמרים
+  previous: המאמר הקודם
+  next: המאמר הבא
+  series: רשימות מהשטח
+  author: מאת טום דורופייב
+  skip: דילוג לתוכן
+  months: [ינואר, פברואר, מרץ, אפריל, מאי, יוני, יולי, אוגוסט, ספטמבר, אוקטובר, נובמבר, דצמבר]
+ru:
+  name: Русский
+  direction: ltr
+  chooser: Язык статьи
+  back: Все статьи
+  navigation: Навигация по статьям
+  previous: Предыдущая статья
+  next: Следующая статья
+  series: Полевые заметки
+  author: Автор — Том Дорофеев
+  skip: Перейти к содержанию
+  months: [января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]

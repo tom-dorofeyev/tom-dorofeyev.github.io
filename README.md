@@ -19,3 +19,10 @@ title: "Post Name"
 date: 2025-09-07
 ---
 ```
+
+For Hebrew and Russian editions, add Markdown files in `_translations/he/`
+and `_translations/ru/`. Name each file after the English post's slug
+(the filename without the date or extension). Include `layout: post`,
+a translated `title`, the edition's `lang` (`he` or `ru`), and
+`post_slug` matching the English slug. The layout uses the original
+publication date and links the available editions automatically.
