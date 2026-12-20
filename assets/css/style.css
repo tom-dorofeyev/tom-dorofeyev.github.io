@@ -192,7 +192,7 @@ html[dir="rtl"] .article-content pre { text-align: left; }
 
 .hero h1, .featured-content h3, .post-title, .article-navigation strong { overflow-wrap: anywhere; }
 .hero-copy, .featured-content > div { min-width: 0; }
-html[dir="rtl"] :is(.brand-name, .hero h1, .section-heading h2, .featured-content h3, .post-title) { letter-spacing: normal; }
+html[dir="rtl"] :is(.hero h1, .section-heading h2, .featured-content h3, .post-title) { letter-spacing: normal; }
 
 .header-inner--home { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
 .header-inner--home .site-nav { justify-content: flex-end; }
@@ -209,6 +209,7 @@ html[dir="rtl"] :is(.brand-name, .hero h1, .section-heading h2, .featured-conten
 .language-menu .language-switcher a { justify-items: start; }
 
 @media (max-width: 560px) {
+  .header-inner > .language-switcher { margin-inline-start: auto; }
   .header-inner--home { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
   .header-inner--home .site-nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; }
   .header-inner--home .language-menu { grid-row: 1; grid-column: 2; }
