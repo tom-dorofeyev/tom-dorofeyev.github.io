@@ -11,8 +11,8 @@ layout: default
       <h1 id="hero-title">{{ language.hero_title }}<br><span>{{ language.hero_title_accent }}</span></h1>
       <p class="hero-description">{{ language.hero_description }}</p>
       <div class="hero-links">
-        <a class="hero-link" href="#writing">{{ language.explore }} <span aria-hidden="true">↗</span></a>
-        <a class="hero-link" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">{{ language.linkedin }} <span aria-hidden="true">↗</span></a>
+        <a class="hero-link" href="#writing">{{ language.explore }} <span dir="ltr" aria-hidden="true">↗</span></a>
+        <a class="hero-link" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">{{ language.linkedin }} <span dir="ltr" aria-hidden="true">↗</span></a>
       </div>
       <div class="hero-meta" aria-label="{{ language.topics }}"><span>01 / {{ language.engineering }}</span><span>02 / {{ language.agents }}</span><span>03 / {{ language.craft }}</span></div>
     </div>
@@ -49,9 +49,9 @@ layout: default
       <div class="featured-label"><span class="pulse-dot" aria-hidden="true"></span> {{ language.latest_article }} <span class="featured-number">01 / {{ site.posts.size }}</span></div>
       <div class="featured-content">
         <div>{% include localized-date.html date=featured.date %}<h3 lang="{{ featured_locale }}" dir="{{ featured_language.direction }}">{{ featured_edition.title | escape }}</h3><p lang="{{ featured_locale }}" dir="{{ featured_language.direction }}">{{ featured_edition.excerpt | strip_html | normalize_whitespace | truncate: 190 | escape }}</p></div>
-        <span class="featured-arrow" aria-hidden="true">↗</span>
+        <span class="featured-arrow" dir="ltr" aria-hidden="true">↗</span>
       </div>
-      <span class="featured-foot">{{ language.read_article }} <span aria-hidden="true">↗</span></span>
+      <span class="featured-foot">{{ language.read_article }} <span dir="ltr" aria-hidden="true">↗</span></span>
     </a>
     {% endif %}
 
@@ -66,7 +66,7 @@ layout: default
         <span class="post-index">{{ forloop.index | plus: 1 | prepend: '0' | slice: -2, 2 }}</span>
         <span class="post-summary" lang="{{ post_locale }}" dir="{{ post_language.direction }}"><span class="post-title">{{ post_edition.title | escape }}</span><span class="post-excerpt">{{ post_edition.excerpt | strip_html | normalize_whitespace | truncate: 150 | escape }}</span></span>
         {% include localized-date.html date=post.date short=true %}
-        <span class="post-arrow" aria-hidden="true">↗</span>
+        <span class="post-arrow" dir="ltr" aria-hidden="true">↗</span>
       </a>
       {% endfor %}
     </div>
