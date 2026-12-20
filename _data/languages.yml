@@ -1,0 +1,119 @@
+en:
+  name: English
+  direction: ltr
+  home: /
+  chooser: Site language
+  site_title: Tom Dorofeyev Blog
+  site_description: Tom Dorofeyev’s blog on software engineering.
+  author_name: Tom Dorofeyev
+  home_label: Tom Dorofeyev, home
+  primary_navigation: Primary navigation
+  writing: Writing
+  skip: Skip to content
+  footer_note: Ideas on code, craft, and the work behind the work.
+  footer_home: Back to the beginning
+  footer_credit: Built with curiosity and Jekyll.
+  hero_eyebrow: Software engineering / Field notes
+  hero_title: Thinking clearly.
+  hero_title_accent: Building better.
+  hero_description: I'm Tom Dorofeyev. I write about software engineering, AI agents, and the principles that make our work matter.
+  explore: Explore the writing
+  linkedin: Connect on LinkedIn
+  topics: Topics
+  engineering: Engineering
+  agents: AI agents
+  craft: Craft
+  art_work: Build / Learn / Repeat
+  art_values: Systems / People / Purpose
+  about: About this blog
+  archive: The archive / %count% entries
+  latest_writing: Latest writing
+  latest_article: Latest article
+  read_article: Read article
+  more_articles: More articles
+  back: All writing
+  navigation: Article navigation
+  previous: Previous article
+  next: Next article
+  series: Field notes
+  author: By Tom Dorofeyev
+he:
+  name: עברית
+  direction: rtl
+  home: /he/
+  chooser: שפת האתר
+  site_title: הבלוג של תום דורופייב
+  site_description: הבלוג של תום דורופייב על הנדסת תוכנה.
+  author_name: תום דורופייב
+  home_label: תום דורופייב, דף הבית
+  primary_navigation: ניווט ראשי
+  writing: מאמרים
+  skip: דילוג לתוכן
+  footer_note: מחשבות על קוד, על המקצוע ועל העבודה שמאחורי הקלעים.
+  footer_home: בחזרה לדף הבית
+  footer_credit: נבנה עם סקרנות ועם Jekyll.
+  hero_eyebrow: הנדסת תוכנה / רשימות מהשטח
+  hero_title: לחשוב בבהירות.
+  hero_title_accent: לבנות טוב יותר.
+  hero_description: אני תום דורופייב. אני כותב על הנדסת תוכנה, על סוכני AI ועל העקרונות שנותנים משמעות לעבודה שלנו.
+  explore: לקריאת המאמרים
+  linkedin: בואו נתחבר ב-LinkedIn
+  topics: נושאים
+  engineering: הנדסת תוכנה
+  agents: סוכני AI
+  craft: מקצוענות
+  art_work: בונים / לומדים / חוזרים על זה
+  art_values: מערכות / אנשים / מטרה
+  about: על הבלוג
+  archive: הארכיון / %count% מאמרים
+  latest_writing: מאמרים אחרונים
+  latest_article: המאמר האחרון
+  read_article: לקריאת המאמר
+  more_articles: מאמרים נוספים
+  back: לכל המאמרים
+  navigation: ניווט בין מאמרים
+  previous: המאמר הקודם
+  next: המאמר הבא
+  series: רשימות מהשטח
+  author: מאת תום דורופייב
+  months: [ינואר, פברואר, מרץ, אפריל, מאי, יוני, יולי, אוגוסט, ספטמבר, אוקטובר, נובמבר, דצמבר]
+ru:
+  name: Русский
+  direction: ltr
+  home: /ru/
+  chooser: Язык сайта
+  site_title: Блог Тома Дорофеева
+  site_description: Блог Тома Дорофеева о разработке ПО.
+  author_name: Том Дорофеев
+  home_label: Том Дорофеев, главная страница
+  primary_navigation: Основная навигация
+  writing: Статьи
+  skip: Перейти к содержанию
+  footer_note: Мысли о коде, ремесле и о том, что остаётся за кадром.
+  footer_home: На главную
+  footer_credit: Сделано с любопытством при помощи Jekyll.
+  hero_eyebrow: Разработка ПО / Полевые заметки
+  hero_title: Мыслить ясно.
+  hero_title_accent: Делать лучше.
+  hero_description: Я Том Дорофеев. Пишу о разработке ПО, ИИ-агентах и принципах, которые придают смысл нашей работе.
+  explore: Читать статьи
+  linkedin: Связаться в LinkedIn
+  topics: Темы
+  engineering: Разработка ПО
+  agents: ИИ-агенты
+  craft: Ремесло
+  art_work: Делаем / Учимся / Повторяем
+  art_values: Системы / Люди / Цель
+  about: О блоге
+  archive: "Архив / Публикаций: %count%"
+  latest_writing: Новые статьи
+  latest_article: Последняя статья
+  read_article: Читать статью
+  more_articles: Другие статьи
+  back: Все статьи
+  navigation: Навигация по статьям
+  previous: Предыдущая статья
+  next: Следующая статья
+  series: Полевые заметки
+  author: "Автор: Том Дорофеев"
+  months: [января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]

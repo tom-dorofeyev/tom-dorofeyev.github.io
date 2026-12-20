@@ -2,27 +2,19 @@
 layout: default
 ---
 {% assign locale = page.lang | default: 'en' %}
-{% assign language = site.data.article_languages[locale] %}
+{% assign language = site.data.languages[locale] %}
 {% assign original = page %}
 {% if page.post_slug %}
   {% assign original = site.posts | where: 'slug', page.post_slug | first %}
 {% endif %}
 {% assign article_date = original.date | default: page.date %}
-<article class="article-page" dir="{{ language.direction }}">
+<article class="article-page">
   <header class="article-header">
-    <div class="article-toolbar">
-      <a class="back-link" href="{{ '/' | relative_url }}#writing"><span aria-hidden="true">{% if locale == 'he' %}→{% else %}←{% endif %}</span> {{ language.back }}</a>
-      {% include article-languages.html %}
-    </div>
+    <a class="back-link" href="{{ language.home | relative_url }}#writing"><span aria-hidden="true">{% if locale == 'he' %}→{% else %}←{% endif %}</span> {{ language.back }}</a>
     <div class="article-heading">
       <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> {{ language.series }} / {{ article_date | date: '%Y' }}</p>
       <h1>{{ page.title | escape }}</h1>
-      <div class="article-meta"><span>{{ language.author }}</span><span class="meta-divider" aria-hidden="true">/</span><time datetime="{{ article_date | date: '%Y-%m-%d' }}">{%- if language.months -%}
-        {%- assign month_index = article_date | date: '%m' | minus: 1 -%}
-        {{ article_date | date: '%-d' }} {% if locale == 'he' %}ב{% endif %}{{ language.months[month_index] }} {{ article_date | date: '%Y' }}
-      {%- else -%}
-        {{ article_date | date: '%B %-d, %Y' }}
-      {%- endif -%}</time></div>
+      <div class="article-meta"><span>{{ language.author }}</span><span class="meta-divider" aria-hidden="true">/</span>{% include localized-date.html date=article_date %}</div>
     </div>
   </header>
   <div class="article-content">{{ content }}</div>
@@ -35,9 +27,11 @@ layout: default
       {% if neighbor %}
         {% assign translation = editions | where: 'post_slug', neighbor.slug | first %}
         {% assign destination = translation | default: neighbor %}
+        {% assign destination_locale = destination.lang | default: 'en' %}
+        {% assign destination_language = site.data.languages[destination_locale] %}
         <a class="article-{{ direction }}" href="{{ destination.url | relative_url }}">
           <span>{{ language[direction] }}</span>
-          <strong lang="{{ destination.lang | default: 'en' }}" dir="auto">{{ destination.title | escape }}</strong>
+          <strong lang="{{ destination_locale }}" dir="{{ destination_language.direction }}">{{ destination.title | escape }}</strong>
         </a>
       {% endif %}
     {% endfor %}

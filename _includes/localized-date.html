@@ -1,0 +1,12 @@
+{%- assign date_locale = page.lang | default: 'en' -%}
+{%- assign date_language = site.data.languages[date_locale] -%}
+<time datetime="{{ include.date | date: '%Y-%m-%d' }}">
+  {%- if date_language.months -%}
+    {%- assign date_month = include.date | date: '%m' | minus: 1 -%}
+    {{ include.date | date: '%-d' }} {% if date_locale == 'he' %}ב{% endif %}{{ date_language.months[date_month] }} {{ include.date | date: '%Y' }}
+  {%- elsif include.short -%}
+    {{ include.date | date: '%b %-d, %Y' }}
+  {%- else -%}
+    {{ include.date | date: '%B %-d, %Y' }}
+  {%- endif -%}
+</time>
