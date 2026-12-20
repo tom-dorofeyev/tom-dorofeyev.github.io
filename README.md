@@ -26,3 +26,13 @@ and `_translations/ru/`. Name each file after the English post's slug
 a translated `title`, the edition's `lang` (`he` or `ru`), and
 `post_slug` matching the English slug. The layout uses the original
 publication date and links the available editions automatically.
+
+## Branch names
+
+Use an intent prefix and a short description, such as
+`feature/article-search` or `fix/hebrew-navigation`. Generate a name from
+the repository root with the [branch-naming script](.agents/skills/branch-naming/scripts/branch-name.sh).
+
+```sh
+.agents/skills/branch-naming/scripts/branch-name.sh feature "Article search"
+```
