@@ -1,40 +1,41 @@
 {%- assign locale = page.lang | default: 'en' -%}
-{%- assign language = site.data.article_languages[locale] -%}
+{%- assign language = site.data.languages[locale] -%}
 <!doctype html>
-<html lang="{{ locale }}">
+<html lang="{{ locale }}" dir="{{ language.direction }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1019">
-    <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
-    <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+    <meta name="description" content="{{ page.excerpt | default: language.site_description | strip_html | normalize_whitespace | escape }}">
+    <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ language.site_title | escape }}</title>
     <link rel="canonical" href="{{ page.url | absolute_url }}">
-    {% if page.layout == 'post' %}{% include article-languages.html metadata=true %}{% endif %}
+    {% include language-switcher.html metadata=true %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   </head>
   <body>
     <a class="skip-link" href="#main-content">{{ language.skip }}</a>
     <div class="site-shell">
-      <header class="site-header" lang="en">
-        <div class="header-inner">
-          <a class="brand" href="{{ '/' | relative_url }}" aria-label="Tom Dorofeyev, home">
-            <span class="brand-mark" aria-hidden="true">T<span class="brand-mark-dot">.</span></span>
-            <span class="brand-name">TOM DOROFEYEV<span class="brand-cursor">_</span></span>
+      <header class="site-header">
+        <div class="header-inner{% if page.layout == 'home' %} header-inner--home{% endif %}">
+          <a class="brand" href="{{ language.home | relative_url }}" aria-label="{{ language.home_label | escape }}">
+            <span class="brand-mark" dir="ltr" aria-hidden="true">T<span class="brand-mark-dot">.</span></span>
+            <span class="brand-name" lang="en" dir="ltr">{{ site.data.languages.en.author_name | escape }}<span class="brand-cursor">_</span></span>
           </a>
-          <nav class="site-nav" aria-label="Primary navigation">
-            <a href="{{ '/' | relative_url }}#writing">Writing</a>
-            <a class="nav-social" href="https://github.com/tom-dorofeyev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="nav-social" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <nav class="site-nav" aria-label="{{ language.primary_navigation | escape }}">
+            <a href="{{ language.home | relative_url }}#writing">{{ language.writing }}</a>
+            <a class="nav-social" lang="en" dir="ltr" href="https://github.com/tom-dorofeyev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="nav-social" lang="en" dir="ltr" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </nav>
+          {% include language-switcher.html %}
         </div>
       </header>
       <main id="main-content">{{ content }}</main>
-      <footer class="site-footer" lang="en">
+      <footer class="site-footer">
         <div class="footer-inner">
-          <p><span class="footer-signal" aria-hidden="true"></span> Ideas on code, craft, and the work behind the work.</p>
-          <a href="{{ '/' | relative_url }}">Back to the beginning <span aria-hidden="true">↑</span></a>
+          <p><span class="footer-signal" aria-hidden="true"></span> {{ language.footer_note }}</p>
+          <a href="{{ language.home | relative_url }}">{{ language.footer_home }} <span aria-hidden="true">↑</span></a>
         </div>
-        <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} Tom Dorofeyev</span><span>Built with curiosity and Jekyll.</span></div>
+        <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} <bdi>{{ language.author_name | escape }}</bdi></span><span lang="en" dir="ltr">Built with curiosity and Jekyll.</span></div>
       </footer>
     </div>
   </body>

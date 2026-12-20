@@ -1,23 +1,26 @@
 ---
 layout: default
 ---
+{% assign locale = page.lang | default: 'en' %}
+{% assign language = site.data.languages[locale] %}
+{% assign home_editions = site.translations | where: 'lang', locale %}
 <div class="home-page">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> SOFTWARE ENGINEERING / FIELD NOTES</p>
-      <h1 id="hero-title">Thinking clearly.<br><span>Building better.</span></h1>
-      <p class="hero-description">I'm Tom Dorofeyev. I write about software engineering, AI agents, and the principles that make our work matter.</p>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> {{ language.hero_eyebrow }}</p>
+      <h1 id="hero-title">{{ language.hero_title }}<br><span>{{ language.hero_title_accent }}</span></h1>
+      <p class="hero-description">{{ language.hero_description }}</p>
       <div class="hero-links">
-        <a class="hero-link" href="#writing">Explore the writing <span aria-hidden="true">↗</span></a>
-        <a class="hero-link" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="hero-link" href="#writing">{{ language.explore }} <span dir="ltr" aria-hidden="true">↗</span></a>
+        <a class="hero-link" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">{{ language.linkedin }} <span dir="ltr" aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-meta" aria-label="Topics"><span>01 / ENGINEERING</span><span>02 / AI AGENTS</span><span>03 / CRAFT</span></div>
+      <div class="hero-meta" aria-label="{{ language.topics }}"><span>01 / {{ language.engineering }}</span><span>02 / {{ language.agents }}</span><span>03 / {{ language.craft }}</span></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art" lang="en" dir="ltr" aria-hidden="true">
       <div class="art-grid"></div>
       <div class="art-orbit orbit-one"></div>
       <div class="art-orbit orbit-two"></div>
-      <div class="art-core"><span>&lt;/&gt;</span></div>
+      <div class="art-core" dir="ltr"><span>&lt;/&gt;</span></div>
       <span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span>
       <span class="art-coordinate coordinate-one">BUILD / LEARN / REPEAT</span>
       <span class="art-coordinate coordinate-two">SYSTEMS / PEOPLE / PURPOSE</span>
@@ -27,35 +30,43 @@ layout: default
 
   {% assign home_content = content | strip %}
   {% if home_content != '' %}
-  <section class="home-content" aria-label="About this blog">{{ content }}</section>
+  <section class="home-content" aria-label="{{ language.about }}">{{ content }}</section>
   {% endif %}
 
   <section class="writing-section" id="writing" aria-labelledby="writing-title">
     <div class="section-heading">
-      <div><p class="eyebrow">THE ARCHIVE / {{ site.posts.size }} ENTRIES</p><h2 id="writing-title">Latest writing<span class="title-period">.</span></h2></div>
-      <span class="section-decoration" aria-hidden="true">INDEX_001 — {{ 'now' | date: '%Y' }}</span>
+      <div><p class="eyebrow">{{ language.archive | replace: '%count%', site.posts.size }}</p><h2 id="writing-title">{{ language.latest_writing }}<span class="title-period">.</span></h2></div>
+      <span class="section-decoration" dir="ltr" aria-hidden="true">INDEX_001 — {{ 'now' | date: '%Y' }}</span>
     </div>
 
     {% assign featured = site.posts.first %}
     {% if featured %}
-    <a class="featured-post" href="{{ featured.url | relative_url }}">
-      <div class="featured-label"><span class="pulse-dot" aria-hidden="true"></span> LATEST ARTICLE <span class="featured-number">01 / {{ site.posts.size }}</span></div>
+    {% assign featured_translation = home_editions | where: 'post_slug', featured.slug | first %}
+    {% assign featured_edition = featured_translation | default: featured %}
+    {% assign featured_locale = featured_edition.lang | default: 'en' %}
+    {% assign featured_language = site.data.languages[featured_locale] %}
+    <a class="featured-post" href="{{ featured_edition.url | relative_url }}">
+      <div class="featured-label"><span class="pulse-dot" aria-hidden="true"></span> {{ language.latest_article }} <span class="featured-number">01 / {{ site.posts.size }}</span></div>
       <div class="featured-content">
-        <div><time datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: '%B %-d, %Y' }}</time><h3>{{ featured.title | escape }}</h3><p>{{ featured.excerpt | strip_html | normalize_whitespace | truncate: 190 | escape }}</p></div>
-        <span class="featured-arrow" aria-hidden="true">↗</span>
+        <div>{% include localized-date.html date=featured.date %}<h3 lang="{{ featured_locale }}" dir="{{ featured_language.direction }}">{{ featured_edition.title | escape }}</h3><p lang="{{ featured_locale }}" dir="{{ featured_language.direction }}">{{ featured_edition.excerpt | strip_html | normalize_whitespace | truncate: 190 | escape }}</p></div>
+        <span class="featured-arrow" dir="ltr" aria-hidden="true">↗</span>
       </div>
-      <span class="featured-foot">READ ARTICLE <span aria-hidden="true">↗</span></span>
+      <span class="featured-foot">{{ language.read_article }} <span dir="ltr" aria-hidden="true">↗</span></span>
     </a>
     {% endif %}
 
     {% if site.posts.size > 1 %}
-    <div class="post-list" aria-label="More articles">
+    <div class="post-list" aria-label="{{ language.more_articles }}">
       {% for post in site.posts offset:1 %}
-      <a class="post-row" href="{{ post.url | relative_url }}">
+      {% assign post_translation = home_editions | where: 'post_slug', post.slug | first %}
+      {% assign post_edition = post_translation | default: post %}
+      {% assign post_locale = post_edition.lang | default: 'en' %}
+      {% assign post_language = site.data.languages[post_locale] %}
+      <a class="post-row" href="{{ post_edition.url | relative_url }}">
         <span class="post-index">{{ forloop.index | plus: 1 | prepend: '0' | slice: -2, 2 }}</span>
-        <span class="post-summary"><span class="post-title">{{ post.title | escape }}</span><span class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 150 | escape }}</span></span>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
-        <span class="post-arrow" aria-hidden="true">↗</span>
+        <span class="post-summary" lang="{{ post_locale }}" dir="{{ post_language.direction }}"><span class="post-title">{{ post_edition.title | escape }}</span><span class="post-excerpt">{{ post_edition.excerpt | strip_html | normalize_whitespace | truncate: 150 | escape }}</span></span>
+        {% include localized-date.html date=post.date short=true %}
+        <span class="post-arrow" dir="ltr" aria-hidden="true">↗</span>
       </a>
       {% endfor %}
     </div>
