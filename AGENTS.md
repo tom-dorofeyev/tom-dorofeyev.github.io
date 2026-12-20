@@ -8,6 +8,7 @@ Tom Dorofeyev's personal blog, built with Jekyll and hosted on GitHub Pages.
   Images: [assets/images/](./assets/images/). Configuration: [_config.yml](./_config.yml).
 - Preserve the author's conversational voice and technical meaning. Do not invent
   experiences, quotations, or publication dates.
+- Avoid adding em dashes in blog posts and translations. Preserve verbatim quotes and code.
 - Follow nearby examples. Use Liquid's `relative_url` for internal URLs and
   descriptive alt text for images. The home page lists posts automatically.
 - Preserve the existing design, mobile layout, and accessibility unless asked to
