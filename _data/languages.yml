@@ -12,7 +12,6 @@ en:
   skip: Skip to content
   footer_note: Ideas on code, craft, and the work behind the work.
   footer_home: Back to the beginning
-  footer_credit: Built with curiosity and Jekyll.
   hero_eyebrow: Software engineering / Field notes
   hero_title: Thinking clearly.
   hero_title_accent: Building better.
@@ -23,8 +22,6 @@ en:
   engineering: Engineering
   agents: AI agents
   craft: Craft
-  art_work: Build / Learn / Repeat
-  art_values: Systems / People / Purpose
   about: About this blog
   archive: The archive / %count% entries
   latest_writing: Latest writing
@@ -51,7 +48,6 @@ he:
   skip: דילוג לתוכן
   footer_note: מחשבות על קוד, על המקצוע ועל העבודה שמאחורי הקלעים.
   footer_home: בחזרה לדף הבית
-  footer_credit: נבנה עם סקרנות ועם Jekyll.
   hero_eyebrow: הנדסת תוכנה / רשימות מהשטח
   hero_title: לחשוב בבהירות.
   hero_title_accent: לבנות טוב יותר.
@@ -62,8 +58,6 @@ he:
   engineering: הנדסת תוכנה
   agents: סוכני AI
   craft: מקצוענות
-  art_work: בונים / לומדים / חוזרים על זה
-  art_values: מערכות / אנשים / מטרה
   about: על הבלוג
   archive: הארכיון / %count% מאמרים
   latest_writing: מאמרים אחרונים
@@ -91,7 +85,6 @@ ru:
   skip: Перейти к содержанию
   footer_note: Мысли о коде, ремесле и о том, что остаётся за кадром.
   footer_home: На главную
-  footer_credit: Сделано с любопытством при помощи Jekyll.
   hero_eyebrow: Разработка ПО / Полевые заметки
   hero_title: Мыслить ясно.
   hero_title_accent: Делать лучше.
@@ -102,8 +95,6 @@ ru:
   engineering: Разработка ПО
   agents: ИИ-агенты
   craft: Ремесло
-  art_work: Делаем / Учимся / Повторяем
-  art_values: Системы / Люди / Цель
   about: О блоге
   archive: "Архив / Публикаций: %count%"
   latest_writing: Новые статьи
