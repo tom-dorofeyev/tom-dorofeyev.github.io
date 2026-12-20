@@ -13,6 +13,7 @@ Tom Dorofeyev's personal blog, built with Jekyll and hosted on GitHub Pages.
   descriptive alt text for images. The home page lists posts automatically.
 - Preserve the existing design, mobile layout, and accessibility unless asked to
   change them. Keep changes focused and compatible with GitHub Pages.
+- For new branches, use the [branch-naming skill](./.agents/skills/branch-naming/SKILL.md) to generate a name that describes the change.
 - Do not commit generated files or caches. Commit or push only when requested.
 - Check affected content, links, and layouts as appropriate. Report what you
   actually verified and any checks you could not run.
