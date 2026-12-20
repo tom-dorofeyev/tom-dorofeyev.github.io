@@ -1,18 +1,46 @@
 ---
 layout: default
 ---
-<article class="article-page">
+{% assign locale = page.lang | default: 'en' %}
+{% assign language = site.data.article_languages[locale] %}
+{% assign original = page %}
+{% if page.post_slug %}
+  {% assign original = site.posts | where: 'slug', page.post_slug | first %}
+{% endif %}
+{% assign article_date = original.date | default: page.date %}
+<article class="article-page" dir="{{ language.direction }}">
   <header class="article-header">
-    <a class="back-link" href="{{ '/' | relative_url }}#writing"><span aria-hidden="true">←</span> ALL WRITING</a>
+    <div class="article-toolbar">
+      <a class="back-link" href="{{ '/' | relative_url }}#writing"><span aria-hidden="true">{% if locale == 'he' %}→{% else %}←{% endif %}</span> {{ language.back }}</a>
+      {% include article-languages.html %}
+    </div>
     <div class="article-heading">
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> FIELD NOTES / {{ page.date | date: '%Y' }}</p>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> {{ language.series }} / {{ article_date | date: '%Y' }}</p>
       <h1>{{ page.title | escape }}</h1>
-      <div class="article-meta"><span>BY TOM DOROFEYEV</span><span class="meta-divider" aria-hidden="true">/</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></div>
+      <div class="article-meta"><span>{{ language.author }}</span><span class="meta-divider" aria-hidden="true">/</span><time datetime="{{ article_date | date: '%Y-%m-%d' }}">{%- if language.months -%}
+        {%- assign month_index = article_date | date: '%m' | minus: 1 -%}
+        {{ article_date | date: '%-d' }} {% if locale == 'he' %}ב{% endif %}{{ language.months[month_index] }} {{ article_date | date: '%Y' }}
+      {%- else -%}
+        {{ article_date | date: '%B %-d, %Y' }}
+      {%- endif -%}</time></div>
     </div>
   </header>
   <div class="article-content">{{ content }}</div>
-  <nav class="article-navigation" aria-label="Article navigation">
-    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>← PREVIOUS ARTICLE</span><strong>{{ page.previous.title | escape }}</strong></a>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>NEXT ARTICLE →</span><strong>{{ page.next.title | escape }}</strong></a>{% endif %}
+  {% if original.previous or original.next %}
+  <nav class="article-navigation" aria-label="{{ language.navigation }}">
+    {% assign directions = 'previous,next' | split: ',' %}
+    {% assign editions = site.translations | where: 'lang', locale %}
+    {% for direction in directions %}
+      {% assign neighbor = original[direction] %}
+      {% if neighbor %}
+        {% assign translation = editions | where: 'post_slug', neighbor.slug | first %}
+        {% assign destination = translation | default: neighbor %}
+        <a class="article-{{ direction }}" href="{{ destination.url | relative_url }}">
+          <span>{{ language[direction] }}</span>
+          <strong lang="{{ destination.lang | default: 'en' }}" dir="auto">{{ destination.title | escape }}</strong>
+        </a>
+      {% endif %}
+    {% endfor %}
   </nav>
+  {% endif %}
 </article>

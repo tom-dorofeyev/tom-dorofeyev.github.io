@@ -1,0 +1,32 @@
+{%- assign switch_slug = page.post_slug | default: page.slug -%}
+{%- assign switch_editions = site.translations | where: 'post_slug', switch_slug -%}
+{%- if switch_editions.size > 0 -%}
+  {%- assign switch_original = site.posts | where: 'slug', switch_slug | first -%}
+  {%- assign switch_current = page.lang | default: 'en' -%}
+  {%- assign switch_labels = site.data.article_languages[switch_current] -%}
+  {%- unless include.metadata -%}
+  <nav class="language-switcher" aria-label="{{ switch_labels.chooser }}">
+  {%- endunless -%}
+  {%- for entry in site.data.article_languages -%}
+    {%- assign switch_code = entry[0] -%}
+    {%- assign switch_language = entry[1] -%}
+    {%- if switch_code == 'en' -%}
+      {%- assign switch_edition = switch_original -%}
+    {%- else -%}
+      {%- assign switch_edition = switch_editions | where: 'lang', switch_code | first -%}
+    {%- endif -%}
+    {%- if switch_edition -%}
+      {%- if include.metadata -%}
+        <link rel="alternate" hreflang="{{ switch_code }}" href="{{ switch_edition.url | absolute_url }}">
+        {%- if switch_code == 'en' -%}
+        <link rel="alternate" hreflang="x-default" href="{{ switch_edition.url | absolute_url }}">
+        {%- endif -%}
+      {%- else -%}
+        <a href="{{ switch_edition.url | relative_url }}" lang="{{ switch_code }}" hreflang="{{ switch_code }}" dir="{{ switch_language.direction }}"{% if switch_code == switch_current %} aria-current="page"{% endif %}>{{ switch_language.name }}</a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless include.metadata -%}
+  </nav>
+  {%- endunless -%}
+{%- endif -%}

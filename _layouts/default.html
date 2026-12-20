@@ -1,5 +1,7 @@
+{%- assign locale = page.lang | default: 'en' -%}
+{%- assign language = site.data.article_languages[locale] -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ locale }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +9,13 @@
     <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
     <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
     <link rel="canonical" href="{{ page.url | absolute_url }}">
+    {% if page.layout == 'post' %}{% include article-languages.html metadata=true %}{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{{ language.skip }}</a>
     <div class="site-shell">
-      <header class="site-header">
+      <header class="site-header" lang="en">
         <div class="header-inner">
           <a class="brand" href="{{ '/' | relative_url }}" aria-label="Tom Dorofeyev, home">
             <span class="brand-mark" aria-hidden="true">T<span class="brand-mark-dot">.</span></span>
@@ -26,7 +29,7 @@
         </div>
       </header>
       <main id="main-content">{{ content }}</main>
-      <footer class="site-footer">
+      <footer class="site-footer" lang="en">
         <div class="footer-inner">
           <p><span class="footer-signal" aria-hidden="true"></span> Ideas on code, craft, and the work behind the work.</p>
           <a href="{{ '/' | relative_url }}">Back to the beginning <span aria-hidden="true">↑</span></a>
