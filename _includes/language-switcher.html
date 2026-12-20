@@ -6,6 +6,12 @@
   {%- assign switch_editions = site.translations | where: 'post_slug', switch_slug -%}
 {%- endif -%}
 {%- unless include.metadata -%}
+{%- if page.layout == 'home' -%}
+<details class="language-menu">
+  <summary aria-label="{{ switch_labels.chooser }}">
+    <span class="globe-icon" aria-hidden="true"></span>
+  </summary>
+{%- endif -%}
 <nav class="language-switcher" aria-label="{{ switch_labels.chooser }}">
 {%- endunless -%}
 {%- for switch_entry in site.data.languages -%}
@@ -35,4 +41,7 @@
 {%- endfor -%}
 {%- unless include.metadata -%}
 </nav>
+{%- if page.layout == 'home' -%}
+</details>
+{%- endif -%}
 {%- endunless -%}

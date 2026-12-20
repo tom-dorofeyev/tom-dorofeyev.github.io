@@ -16,7 +16,7 @@
     <a class="skip-link" href="#main-content">{{ language.skip }}</a>
     <div class="site-shell">
       <header class="site-header">
-        <div class="header-inner">
+        <div class="header-inner{% if page.layout == 'home' %} header-inner--home{% endif %}">
           <a class="brand" href="{{ language.home | relative_url }}" aria-label="{{ language.home_label | escape }}">
             <span class="brand-mark" dir="ltr" aria-hidden="true">T<span class="brand-mark-dot">.</span></span>
             <span class="brand-name">{{ language.author_name | escape }}<span class="brand-cursor">_</span></span>
