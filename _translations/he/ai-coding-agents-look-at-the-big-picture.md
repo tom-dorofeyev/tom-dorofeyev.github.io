@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "סוכני AI לכתיבת קוד — תסתכלו על התמונה הגדולה"
+title: "סוכני AI לכתיבת קוד: תסתכלו על התמונה הגדולה"
 lang: he
 post_slug: ai-coding-agents-look-at-the-big-picture
 ---

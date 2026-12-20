@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "td-agentcraft-kit — תתייחסו לסביבת הסוכנים שלכם כמו לתוכנה"
+title: "td-agentcraft-kit: תתייחסו לסביבת הסוכנים שלכם כמו לתוכנה"
 lang: he
 post_slug: td-agentcraft-kit
 ---

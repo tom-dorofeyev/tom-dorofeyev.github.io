@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "עקרונות שעומדים במבחן הזמן #1 — היפוך תלויות בסוכני AI"
+title: "עקרונות שעומדים במבחן הזמן #1: היפוך תלויות בסוכני AI"
 lang: he
 post_slug: timeless-principles-1-dependency-inversion-in-ai-agents
 ---

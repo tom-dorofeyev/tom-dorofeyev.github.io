@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Sagalicious — סאגות בתזמור מרכזי ב-TypeScript"
+title: "Sagalicious: סאגות בתזמור מרכזי ב-TypeScript"
 lang: he
 post_slug: sagalicious-orchestration-based-sagas
 ---

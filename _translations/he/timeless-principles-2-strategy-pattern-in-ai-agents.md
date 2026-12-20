@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "עקרונות שעומדים במבחן הזמן #2 — תבנית Strategy בסוכני AI"
+title: "עקרונות שעומדים במבחן הזמן #2: תבנית Strategy בסוכני AI"
 lang: he
 post_slug: timeless-principles-2-strategy-pattern-in-ai-agents
 ---

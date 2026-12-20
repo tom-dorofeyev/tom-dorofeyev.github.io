@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Sagalicious — саги с оркестрацией на TypeScript"
+title: "Sagalicious: саги с оркестрацией на TypeScript"
 lang: ru
 post_slug: sagalicious-orchestration-based-sagas
 ---
@@ -70,7 +70,7 @@ interface ShippingCommand extends Command {
 }
 ```
 
-Поле `type` определяет, какой обработчик вызвать. Свойство `data` — часть выбранной нами структуры DTO. Sagalicious его не требует и передаёт объект команды обработчику как есть.
+Поле `type` определяет, какой обработчик вызвать. Свойство `data` входит в выбранную нами структуру DTO. Sagalicious его не требует и передаёт объект команды обработчику как есть.
 
 Теперь зарегистрируйте обработчики через [функциональный API](https://github.com/tom-dorofeyev/sagalicious#quick-start):
 

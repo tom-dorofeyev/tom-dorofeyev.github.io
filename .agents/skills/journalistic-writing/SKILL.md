@@ -124,6 +124,12 @@ necessary jargon, remove repetition, and give paragraphs a coherent purpose.
 Use headings and transitions when helpful; do not impose a fixed paragraph count,
 formulaic conclusion, or academic essay format.
 
+Avoid introducing em dashes (U+2014) in article titles, headings, prose,
+translations, and bylines. Rephrase the sentence or use punctuation that reads
+naturally in the target language. Before delivery, scan the edited text for
+U+2014 and review each occurrence. Preserve punctuation in verbatim quotations,
+code, and exact source titles.
+
 Before delivery, check genre fit, structure, evidence, attribution, fairness,
 reasoning, and consistency between headline and body. Conclusions must not outrun
 the reporting. Check links, captions, and numerical consistency where present.
