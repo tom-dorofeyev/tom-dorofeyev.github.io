@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "APM — пакетный менеджер для ИИ-агентов"
+title: "APM: пакетный менеджер для ИИ-агентов"
 lang: ru
 post_slug: apm-agent-package-manager
 ---

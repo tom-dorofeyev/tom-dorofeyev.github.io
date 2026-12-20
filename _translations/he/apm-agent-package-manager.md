@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "APM — מנהל חבילות לסוכני AI"
+title: "APM: מנהל חבילות לסוכני AI"
 lang: he
 post_slug: apm-agent-package-manager
 ---
