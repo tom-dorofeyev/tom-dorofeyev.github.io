@@ -15,14 +15,14 @@
   <body>
     <a class="skip-link" href="#main-content">{{ language.skip }}</a>
     <div class="site-shell">
-      <header class="site-header">
+      <header class="site-header" dir="ltr">
         <div class="header-inner{% if page.layout == 'home' %} header-inner--home{% endif %}">
           <a class="brand" href="{{ language.home | relative_url }}" aria-label="{{ language.home_label | escape }}">
             <span class="brand-mark" dir="ltr" aria-hidden="true">T<span class="brand-mark-dot">.</span></span>
             <span class="brand-name" lang="en" dir="ltr">{{ site.data.languages.en.author_name | escape }}<span class="brand-cursor">_</span></span>
           </a>
           <nav class="site-nav" aria-label="{{ language.primary_navigation | escape }}">
-            <a href="{{ language.home | relative_url }}#writing">{{ language.writing }}</a>
+            <a href="{{ language.home | relative_url }}#writing" dir="{{ language.direction }}">{{ language.writing }}</a>
             <a class="nav-social" lang="en" dir="ltr" href="https://github.com/tom-dorofeyev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             <a class="nav-social" lang="en" dir="ltr" href="https://www.linkedin.com/in/tom-dorofeyev-9b69ab18a/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </nav>

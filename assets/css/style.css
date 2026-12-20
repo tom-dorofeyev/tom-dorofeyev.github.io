@@ -192,8 +192,9 @@ html[dir="rtl"] .article-content pre { text-align: left; }
 
 .hero h1, .featured-content h3, .post-title, .article-navigation strong { overflow-wrap: anywhere; }
 .hero-copy, .featured-content > div { min-width: 0; }
-html[dir="rtl"] :is(.brand-name, .hero h1, .section-heading h2, .featured-content h3, .post-title) { letter-spacing: normal; }
+html[dir="rtl"] :is(.hero h1, .section-heading h2, .featured-content h3, .post-title) { letter-spacing: normal; }
 
+.header-inner:not(.header-inner--home) > :is(.site-nav, .language-switcher) { margin-inline-start: auto; }
 .header-inner--home { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
 .header-inner--home .site-nav { justify-content: flex-end; }
 .language-menu { position: relative; }
