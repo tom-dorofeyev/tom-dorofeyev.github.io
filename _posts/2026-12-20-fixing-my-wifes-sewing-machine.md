@@ -8,6 +8,8 @@ I usually fix things around the house. When my wife's sewing machine broke, I to
 
 I use AI all the time when I'm working on code. This time I opened a chat with a few photos and a rough description of what had broken.
 
+![Illustration of a man checking a sewing machine with a multimeter. A table of readings is visible on his phone.]({{ '/assets/images/fixing-my-wifes-sewing-machine.jpg' | relative_url }})
+
 After a few messages, I had a name for the part and somewhere to look for a replacement. I found two to try for about $4 altogether.
 
 When the replacements arrived, I asked how to check them. The reply came with a little table I could fill in with my multimeter readings. There was one column for the plug in and another for the plug out. I filled in which contacts made the meter beep. On one pair, the beep stopped when I put the plug in. That was how I could tell there was a switch inside the socket.
